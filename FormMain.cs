@@ -103,7 +103,7 @@ namespace iSBMarkingConfig
                 return;
             }
 
-            List<int> plugin_numbers = dbc.ConfPlugins.Where(pt => pt.SoftwareId == ND.iSB.db.Types.Directories.System.EnGeneralSoftware.Printer).Select(n => n.Number).ToList();
+            List<int> plugin_numbers = dbc.ConfPlugins.Where(pt => pt.SoftwareId == ND.iSB.db.Types.Directories.System.EnGeneralSoftware.Printer && pt.SoftwareActivityId.Value == ND.iSB.db.Types.Directories.System.EnGeneralSoftwareActivities.Active).Select(n => n.Number).ToList();
             cbPlugin.Items.Clear();
 
             if (plugin_numbers.Count <= 0) return;
@@ -125,10 +125,11 @@ namespace iSBMarkingConfig
         {
             if (cbPlugin.SelectedIndex < 0) return;
             if (dbc == null) return;
+            if (cbPlugin.SelectedItem == null) return;
 
             int pn = (int)cbPlugin.SelectedItem;
 
-            string plugin_config_string = dbc.ConfPlugins.Where(i => i.Number == pn).Select(i => i.PluginSettings).FirstOrDefault();
+            string? plugin_config_string = dbc.ConfPlugins.Where(i => i.Number == pn && i.SoftwareActivityId.Value == ND.iSB.db.Types.Directories.System.EnGeneralSoftwareActivities.Active).Select(i => i.PluginSettings).FirstOrDefault();
 
             SettingsData data = new SettingsData();
             try
@@ -150,10 +151,11 @@ namespace iSBMarkingConfig
         {
             if (cbPlugin.SelectedIndex < 0) return;
             if (dbc == null) return;
+            if (cbPlugin.SelectedItem == null) return;
 
             int pn = (int)cbPlugin.SelectedItem;
 
-            ConfPlugins? item = dbc.ConfPlugins.Where(i => i.Number == pn).FirstOrDefault();
+            ConfPlugins? item = dbc.ConfPlugins.Where(i => i.Number == pn && i.SoftwareActivityId.Value == ND.iSB.db.Types.Directories.System.EnGeneralSoftwareActivities.Active).FirstOrDefault();
             if (item == null) return;
 
             string plugin_config_string = item.PluginSettings;
@@ -216,7 +218,7 @@ namespace iSBMarkingConfig
 
             int pn = (int)cbPlugin.SelectedItem;
 
-            string? plugin_config_string = dbc.ConfPlugins.Where(i => i.Number == pn).Select(i => i.PluginSettings).FirstOrDefault();
+            string? plugin_config_string = dbc.ConfPlugins.Where(i => i.Number == pn && i.SoftwareActivityId.Value == ND.iSB.db.Types.Directories.System.EnGeneralSoftwareActivities.Active).Select(i => i.PluginSettings).FirstOrDefault();
 
             SettingsData data = new SettingsData();
             try
@@ -244,7 +246,7 @@ namespace iSBMarkingConfig
 
             if (cr != 0) return;
 
-            ConfPlugins? item = dbc.ConfPlugins.Where(i => i.Number == pn).FirstOrDefault();
+            ConfPlugins? item = dbc.ConfPlugins.Where(i => i.Number == pn && i.SoftwareActivityId.Value == ND.iSB.db.Types.Directories.System.EnGeneralSoftwareActivities.Active).FirstOrDefault();
             if (item == null) return;
 
             data.DriverSettings.Value = KKM.getSettings();
