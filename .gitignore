@@ -1,0 +1,11 @@
+
+[Bb]in/
+
+*.v2
+FileContentIndex
+Logs
+net6.0
+obj
+*.pubxml
+*.user
+.vs
